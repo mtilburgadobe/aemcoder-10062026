@@ -6,15 +6,19 @@ export default function decorate(block) {
   [...block.children].forEach((row) => {
     const li = document.createElement('li');
     while (row.firstElementChild) li.append(row.firstElementChild);
+
+    let imageDiv = null;
+    let bodyDiv = null;
     [...li.children].forEach((div) => {
       if (div.children.length === 1 && div.querySelector('picture')) {
         div.className = 'cards-promo-card-image';
+        imageDiv = div;
       } else {
         div.className = 'cards-promo-card-body';
+        bodyDiv = div;
         // First short paragraph (before the heading) is the eyebrow/category label.
         const heading = div.querySelector('h1, h2, h3, h4, h5, h6');
         const firstP = div.querySelector('p');
-        // The eyebrow is a short paragraph that appears before the heading.
         if (heading && firstP) {
           const kids = [...div.children];
           if (kids.indexOf(firstP) < kids.indexOf(heading)) {
@@ -44,6 +48,14 @@ export default function decorate(block) {
         }
       }
     });
+
+    // On the live site the category eyebrow sits ABOVE the image. Move it out of
+    // the body and make it the first child of the card.
+    const eyebrow = bodyDiv && bodyDiv.querySelector('.cards-promo-eyebrow');
+    if (eyebrow && imageDiv) {
+      li.insertBefore(eyebrow, imageDiv);
+    }
+
     ul.append(li);
   });
   ul.querySelectorAll('picture > img').forEach((img) => {

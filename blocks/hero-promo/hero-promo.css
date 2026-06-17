@@ -1,15 +1,20 @@
+/* Full-bleed background lives on the wrapper; the inner .hero-promo content is
+   constrained to the same 1200px / horizontal padding as every other section. */
 .hero-promo-container .hero-promo-wrapper {
   max-width: unset;
   padding: 0;
-}
-
-.hero-promo {
-  position: relative;
   background-color: #f2f2f2;
   background-image: url('https://www.citi.com/cbol-hp-static-assets/assets/img/Citi-futuristic-angles-bg-compressed.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+.hero-promo {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
   color: #1a1a1a;
   display: flex;
   flex-direction: column;
@@ -238,7 +243,7 @@
     justify-content: center;
     align-items: center;
     gap: 40px;
-    padding: 56px 48px;
+    padding: 56px 32px;
     min-height: 380px;
   }
 

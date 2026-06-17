@@ -1,6 +1,7 @@
 .columns-promo > div {
   display: flex;
   flex-direction: column;
+  gap: 16px;
 }
 
 .columns-promo img {
@@ -17,17 +18,77 @@
 
 .columns-promo > div > .columns-promo-img-col img {
   display: block;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.columns-promo p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #555;
+}
+
+/* Eyebrow / category label */
+.columns-promo p:first-child:not(:last-child) {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+.columns-promo h1,
+.columns-promo h2,
+.columns-promo h3 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1a1a1a;
+}
+
+.columns-promo a {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 12px 32px;
+  background-color: #056dae;
+  color: #fff;
+  border: 1px solid #056dae;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.columns-promo a:hover {
+  background-color: #045888;
+}
+
+/* Accent variant (section-metadata style: accent) — light-blue full-bleed band */
+.section.accent {
+  background-color: #d6eaf7;
+  margin: 0;
+  padding: 48px 0;
 }
 
 @media (width >= 900px) {
   .columns-promo > div {
     align-items: center;
     flex-direction: unset;
-    gap: 24px;
+    gap: 48px;
   }
 
   .columns-promo > div > div {
     flex: 1;
     order: unset;
+  }
+
+  .columns-promo h1,
+  .columns-promo h2,
+  .columns-promo h3 {
+    font-size: 38px;
   }
 }
