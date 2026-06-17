@@ -237,7 +237,7 @@
   background-color: #e8edf1;
 }
 
-@media (width >= 900px) {
+@media (width >= 768px) {
   .hero-promo {
     flex-flow: row nowrap;
     justify-content: center;

@@ -1,26 +1,106 @@
 /* add global styles that can be loaded post LCP here */
 
+/* Article-guide uses intentional scoped overrides where a more specific
+   layout rule precedes generic typography rules. */
+/* stylelint-disable no-descending-specificity */
+
 /* ─────────────────────────────────────────────────────────────────────────
    article-guide template — Citi how-to / guide article layout.
    Scoped to body.article-guide (set from page "Template" metadata) so it does
    not affect the homepage or other templates.
    ───────────────────────────────────────────────────────────────────────── */
 
-/* Constrain the article body to a readable single column, centered. */
-body.article-guide main > .section > div {
-  max-width: 740px;
+/* Full-bleed hero image at the top of the article. */
+body.article-guide main .article-guide-hero {
+  margin: 0;
+  padding: 0;
 }
 
-/* Lead image spans the readable column, with a little breathing room. */
-body.article-guide main .default-content-wrapper picture {
+body.article-guide main .article-guide-hero-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+body.article-guide main .article-guide-hero p {
+  margin: 0;
+  line-height: 0;
+}
+
+body.article-guide main .article-guide-hero picture {
   display: block;
-  margin: 0 0 32px;
 }
 
-body.article-guide main .default-content-wrapper picture img {
+body.article-guide main .article-guide-hero img {
   width: 100%;
-  height: auto;
-  border-radius: 8px;
+  height: clamp(240px, 33vw, 320px);
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+
+/* White content card holding the article body; overlaps the hero above it.
+   Width follows the live Citi article: percentage side gutters (Bootstrap-style
+   container) that widen at desktop, capped by a max-width. */
+body.article-guide main .article-guide-card {
+  max-width: 1600px;
+  margin: 0 3.125%; /* live: ~3.125% side gutters below 1280px */
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+}
+
+body.article-guide main .article-guide-card > div {
+  max-width: none;
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 3px 50px rgb(0 0 0 / 10%);
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* Pull the first card section up so it overlaps the hero image. */
+body.article-guide main .article-guide-hero + .article-guide-card {
+  margin-top: -64px;
+}
+
+body.article-guide main .article-guide-hero + .article-guide-card > div {
+  border-radius: 15px 15px 0 0;
+}
+
+/* Middle/last card sections continue the white card seamlessly. */
+body.article-guide main .article-guide-card + .article-guide-card {
+  margin-top: 0;
+}
+
+body.article-guide main .article-guide-card + .article-guide-card > div {
+  border-radius: 0;
+  padding-top: 0;
+  box-shadow: 0 30px 50px -30px rgb(0 0 0 / 10%);
+}
+
+/* Divider under the date line. */
+body.article-guide main .article-guide-card h1 + p {
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 20px;
+}
+
+@media (width >= 768px) {
+  body.article-guide main .article-guide-hero + .article-guide-card {
+    margin-top: -80px;
+  }
+}
+
+/* Desktop: live site widens the side gutters to ~13.6% and grows inner
+   padding to 40px (breakpoint at 1280px). */
+@media (width >= 1280px) {
+  body.article-guide main .article-guide-card {
+    margin: 0 13.6%;
+  }
+
+  body.article-guide main .article-guide-card > div {
+    padding: 40px;
+  }
 }
 
 /* Article typography (matches live Citi article: #333, interstate/sans). */
@@ -89,7 +169,7 @@ body.article-guide main li a:hover {
 body.article-guide main h1 + p {
   font-size: 14px;
   color: #767676;
-  margin-bottom: 28px;
+  margin: 0 0 24px;
 }
 
 /* Fine-print disclosure paragraph (last paragraph in the body). */
@@ -113,8 +193,8 @@ body.article-guide main .default-content-wrapper p:last-of-type {
   }
 }
 
-/* ── article-guide: scope the in-article blocks to the readable column ─────── */
-body.article-guide main .columns-promo-container > div,
-body.article-guide main .cards-resource-container > div {
-  max-width: 740px;
+/* In-article blocks sit inside the white card (full card width). */
+body.article-guide main .article-guide-card .columns-promo,
+body.article-guide main .article-guide-card .cards-resource {
+  margin: 8px 0;
 }

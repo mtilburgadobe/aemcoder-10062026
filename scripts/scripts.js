@@ -149,6 +149,36 @@ function decorateSectionMetadata(main) {
 }
 
 /**
+ * Article-guide layout: pull the leading image out of the article body as a
+ * full-bleed hero, and wrap the rest of the article in a white "card" that
+ * overlaps the hero (matching the live Citi article design).
+ * @param {Element} main The main element
+ */
+function decorateArticleGuide(main) {
+  if (!document.body.classList.contains('article-guide')) return;
+  const firstWrapper = main.querySelector('.default-content-wrapper');
+  if (!firstWrapper) return;
+
+  // The leading image is the first <picture> (its <p> wrapper) in the article.
+  const leadPic = firstWrapper.querySelector('picture');
+  const leadP = leadPic ? leadPic.closest('p') || leadPic.parentElement : null;
+  if (leadP && leadP.parentElement === firstWrapper) {
+    const heroSection = document.createElement('div');
+    heroSection.className = 'section article-guide-hero';
+    const heroWrap = document.createElement('div');
+    heroWrap.className = 'article-guide-hero-wrapper';
+    heroWrap.append(leadP);
+    heroSection.append(heroWrap);
+    main.prepend(heroSection);
+  }
+
+  // Tag the remaining sections so CSS can render them inside the white card.
+  main.querySelectorAll(':scope > .section:not(.article-guide-hero)').forEach((s) => {
+    s.classList.add('article-guide-card');
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -160,6 +190,7 @@ export function decorateMain(main) {
   decorateSectionMetadata(main);
   decorateBlocks(main);
   decorateButtons(main);
+  decorateArticleGuide(main);
 }
 
 /**
