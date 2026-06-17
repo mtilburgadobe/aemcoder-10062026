@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "http://localhost:8899/index.html",
+  "path": "index",
+  "timestamp": "2026-06-10T08:40:43.451Z",
+  "title": "",
+  "template": "homepage",
+  "blocks": [
+    "hero-promo",
+    "cards-promo",
+    "columns-promo",
+    "columns-promo",
+    "columns-promo"
+  ]
+}

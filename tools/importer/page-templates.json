@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "projectType": "doc"
+  },
+  "templates": [
+    {
+      "name": "homepage",
+      "urls": [
+        "https://www.citi.com/"
+      ],
+      "description": "Citi homepage with hero, product/service promos, and informational sections",
+      "blocks": [
+        {
+          "name": "hero-promo",
+          "instances": [
+            "#HP24_CostcoC_App_STD_Fave"
+          ]
+        },
+        {
+          "name": "cards-promo",
+          "instances": [
+            "app-three-up-reskin"
+          ]
+        },
+        {
+          "name": "columns-promo",
+          "instances": [
+            "#mpc_citicom_may2016",
+            "#DC_HP_B_M17_LM_0125_2PCT",
+            "#HP24_Cnt_LRN_LAM_SvgsHab"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Hero",
+          "selector": [
+            ".heroReskinSection",
+            "#HP24_CostcoC_App_STD_Fave"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-promo"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-2",
+          "name": "Three-up promo cards",
+          "selector": "app-three-up-reskin",
+          "style": null,
+          "blocks": [
+            "cards-promo"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-3",
+          "name": "Choose the right card",
+          "selector": "#mpc_citicom_may2016",
+          "style": "accent",
+          "blocks": [
+            "columns-promo"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-4",
+          "name": "Earn 2% Cash Back",
+          "selector": "#DC_HP_B_M17_LM_0125_2PCT",
+          "style": null,
+          "blocks": [
+            "columns-promo"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-5",
+          "name": "Money Goals",
+          "selector": "#HP24_Cnt_LRN_LAM_SvgsHab",
+          "style": null,
+          "blocks": [
+            "columns-promo"
+          ],
+          "defaultContent": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "variantName": "hero-promo",
+  "baseBlock": "hero",
+  "version": "1.0.0",
+  "created": "2026-06-10T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.citi.com/",
+    "originPage": "Citi.com homepage",
+    "blockPosition": "top"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "spacious",
+    "purpose": "hero",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "background image + eyebrow + heading + paragraph + CTA",
+    "buttonCount": 1,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "marketing landing pages",
+      "product/promo top-of-page banners with full-width background image",
+      "dark hero banners with overlaid text"
+    ],
+    "notSuitableFor": [
+      "text-only intros without a background image",
+      "pages requiring multiple stacked content blocks in the hero"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-06-10T00:00:00.000Z"
+  }
+}

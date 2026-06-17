@@ -1,0 +1,131 @@
+.cards-promo > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (width >= 700px) {
+  .cards-promo > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cards-promo > ul > li {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.cards-promo .cards-promo-card-image {
+  line-height: 0;
+  order: 1;
+  margin-bottom: 16px;
+}
+
+.cards-promo .cards-promo-card-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.cards-promo .cards-promo-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  order: 2;
+}
+
+/* Eyebrow / category label */
+.cards-promo .cards-promo-eyebrow {
+  order: 0;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+.cards-promo .cards-promo-card-body h1,
+.cards-promo .cards-promo-card-body h2,
+.cards-promo .cards-promo-card-body h3,
+.cards-promo .cards-promo-card-body h4 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #333;
+}
+
+.cards-promo .cards-promo-card-body p:not(.cards-promo-eyebrow, .cards-promo-cta-wrap) {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: #666;
+}
+
+/* CTA group: pinned to the bottom of the card, CTAs in one row */
+.cards-promo .cards-promo-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.cards-promo .cards-promo-cta-wrap {
+  margin: 0;
+}
+
+/* Primary CTA wrapper grows to fill; secondary only takes its content width. */
+.cards-promo .cards-promo-cta-group > .cards-promo-cta-wrap:first-child {
+  flex: 1 1 auto;
+}
+
+.cards-promo .cards-promo-cta {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Primary CTA: solid blue button */
+.cards-promo .cards-promo-cta-primary {
+  background-color: #056dae;
+  color: #fff;
+  border: 1px solid #056dae;
+  text-decoration: none;
+}
+
+.cards-promo .cards-promo-cta-primary:hover {
+  background-color: #045888;
+}
+
+/* Secondary CTA: transparent, underlined blue link sized to its content so it
+   sits to the right of the primary button. */
+.cards-promo .cards-promo-cta-secondary {
+  width: auto;
+  padding: 13px 8px;
+  white-space: nowrap;
+  background-color: transparent;
+  color: #056dae;
+  border: 1px solid transparent;
+  text-decoration: underline;
+}
+
+.cards-promo .cards-promo-cta-secondary:hover {
+  color: #045888;
+}

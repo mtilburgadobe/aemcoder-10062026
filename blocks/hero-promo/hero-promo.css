@@ -1,0 +1,268 @@
+.hero-promo-container .hero-promo-wrapper {
+  max-width: unset;
+  padding: 0;
+}
+
+.hero-promo {
+  position: relative;
+  background-color: #f2f2f2;
+  background-image: url('https://www.citi.com/cbol-hp-static-assets/assets/img/Citi-futuristic-angles-bg-compressed.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 32px 24px;
+}
+
+/* Card image (first row of promo) */
+.hero-promo > div:first-child {
+  width: 100%;
+  max-width: 320px;
+}
+
+.hero-promo > div:first-child picture {
+  display: block;
+}
+
+.hero-promo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Promo text (second row: heading + subheading + CTA) */
+.hero-promo > div:nth-child(2) {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.hero-promo > div:nth-child(2) > div:first-child {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero-promo > div:nth-child(2) > div:nth-child(2) {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.hero-promo a {
+  display: inline-block;
+  background-color: #056dae;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 12px 40px;
+  border-radius: 24px;
+  font-size: 16px;
+}
+
+.hero-promo a:hover {
+  background-color: #045888;
+}
+
+/* Sign On box (front-end only) — matches live Citi.com */
+.hero-promo-signon {
+  width: 100%;
+  max-width: 380px;
+  box-sizing: border-box;
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.hero-promo-signon-form {
+  padding: 24px;
+}
+
+/* User ID + Password side by side */
+.hero-promo-fields {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.hero-promo-field {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.hero-promo-field label {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.hero-promo-field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 12px;
+  border: 1px solid #888;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #1a1a1a;
+  box-sizing: border-box;
+}
+
+.hero-promo-field input::placeholder {
+  color: #767676;
+  font-style: italic;
+}
+
+.hero-promo-field input:focus {
+  outline: 2px solid #056dae;
+  border-color: #056dae;
+}
+
+.hero-promo-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hero-promo-show-password {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 4px;
+  color: #056dae;
+  cursor: pointer;
+}
+
+.hero-promo-remember {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.hero-promo-remember input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #056dae;
+}
+
+.hero-promo-signon-btn {
+  width: 100%;
+  height: 48px;
+  background-color: #056dae;
+  color: #fff;
+  border: 1px solid #056dae;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero-promo-signon-btn:hover {
+  background-color: #045888;
+}
+
+.hero-promo-signon-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #333;
+}
+
+.hero-promo-link-group {
+  white-space: nowrap;
+}
+
+/* stylelint-disable-next-line no-descending-specificity */
+.hero-promo-signon-links a {
+  display: inline;
+  background: none;
+  color: #056dae;
+  padding: 0;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.hero-promo-signon-links a:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+/* Passwordless Sign On bar */
+.hero-promo-passwordless {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  background-color: #f2f5f7;
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  color: #056dae;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero-promo-passwordless:hover {
+  background-color: #e8edf1;
+}
+
+@media (width >= 900px) {
+  .hero-promo {
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 56px 48px;
+    min-height: 380px;
+  }
+
+  /* Promo group: card + text side-by-side on the left */
+  .hero-promo > div:first-child {
+    order: 2;
+    flex: 0 1 320px;
+  }
+
+  .hero-promo > div:nth-child(2) {
+    order: 1;
+    text-align: left;
+    flex: 1 1 340px;
+  }
+
+  .hero-promo > div:nth-child(2) > div:first-child {
+    font-size: 38px;
+  }
+
+  /* Sign On box pinned to the right */
+  .hero-promo-signon {
+    order: 3;
+    flex: 0 0 320px;
+    align-self: center;
+    margin-left: 16px;
+  }
+}
