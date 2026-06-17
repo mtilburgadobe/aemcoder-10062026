@@ -1,1 +1,120 @@
 /* add global styles that can be loaded post LCP here */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   article-guide template — Citi how-to / guide article layout.
+   Scoped to body.article-guide (set from page "Template" metadata) so it does
+   not affect the homepage or other templates.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Constrain the article body to a readable single column, centered. */
+body.article-guide main > .section > div {
+  max-width: 740px;
+}
+
+/* Lead image spans the readable column, with a little breathing room. */
+body.article-guide main .default-content-wrapper picture {
+  display: block;
+  margin: 0 0 32px;
+}
+
+body.article-guide main .default-content-wrapper picture img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Article typography (matches live Citi article: #333, interstate/sans). */
+body.article-guide main {
+  color: #333;
+}
+
+body.article-guide main h1 {
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 8px;
+}
+
+body.article-guide main h2 {
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 300;
+  color: #333;
+  margin: 40px 0 16px;
+}
+
+body.article-guide main h3 {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 300;
+  color: #333;
+  margin: 28px 0 12px;
+}
+
+body.article-guide main p,
+body.article-guide main li {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+}
+
+body.article-guide main p {
+  margin: 0 0 20px;
+}
+
+body.article-guide main ul,
+body.article-guide main ol {
+  margin: 0 0 20px;
+  padding-left: 22px;
+}
+
+body.article-guide main li {
+  margin-bottom: 8px;
+}
+
+/* Inline article links: Citi blue, underlined. */
+body.article-guide main p a,
+body.article-guide main li a {
+  color: #056dae;
+  text-decoration: underline;
+}
+
+body.article-guide main p a:hover,
+body.article-guide main li a:hover {
+  color: #045888;
+}
+
+/* The publish date line directly after the H1 (first short paragraph). */
+body.article-guide main h1 + p {
+  font-size: 14px;
+  color: #767676;
+  margin-bottom: 28px;
+}
+
+/* Fine-print disclosure paragraph (last paragraph in the body). */
+body.article-guide main .default-content-wrapper p:last-of-type {
+  font-size: 13px;
+  color: #767676;
+  line-height: 1.5;
+}
+
+@media (width >= 900px) {
+  body.article-guide main h1 {
+    font-size: 42px;
+  }
+
+  body.article-guide main h2 {
+    font-size: 28px;
+  }
+
+  body.article-guide main h3 {
+    font-size: 25px;
+  }
+}
+
+/* ── article-guide: scope the in-article blocks to the readable column ─────── */
+body.article-guide main .columns-promo-container > div,
+body.article-guide main .cards-resource-container > div {
+  max-width: 740px;
+}

@@ -1,0 +1,38 @@
+{
+  "variantName": "cards-resource",
+  "baseBlock": "cards",
+  "version": "1.0.0",
+  "created": "2026-06-17T00:00:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.citi.com/banking/personal-banking-guide/basic-finance/5-tips-to-stick-to-your-budget",
+    "originPage": "Citi personal-banking guide article (article-guide template)",
+    "blockPosition": "bottom"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "resource",
+    "imagePattern": "icon"
+  },
+  "contentPattern": {
+    "structure": "icon + linked heading + description",
+    "buttonCount": 0,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "bottom-of-article 'Additional Resources' / related-links rows",
+      "3-up related content cards with a small icon, a linked heading, and a one-line description",
+      "icon-led link tiles on light backgrounds"
+    ],
+    "notSuitableFor": [
+      "large promotional cards with photos and CTA buttons (use cards-promo)",
+      "two-up side-by-side promo banners (use columns-promo)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/banking/personal-banking-guide/basic-finance/5-tips-to-stick-to-your-budget"],
+    "reuseCount": 1,
+    "lastUsed": "2026-06-17T00:00:00.000Z"
+  }
+}

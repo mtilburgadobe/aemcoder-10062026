@@ -67,7 +67,11 @@ function buildAutoBlocks(main) {
       });
     }
 
-    buildHeroBlock(main);
+    // Skip the auto-hero on article templates: an article's lead image followed
+    // by the H1 title must NOT become a full-bleed hero with overlaid text.
+    if (!document.body.classList.contains('article-guide')) {
+      buildHeroBlock(main);
+    }
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);

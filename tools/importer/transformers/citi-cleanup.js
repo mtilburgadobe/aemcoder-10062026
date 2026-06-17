@@ -37,10 +37,21 @@ export default function transform(hookName, element, payload) {
       'citi-header',
       'header#ensTitle',
       'citi-navigation3',
+      'citi-navigation',
       'citi-nav-search',
       'app-lob-menu',
       'citi-banner2',
       'citi-alerts',
+      // Breadcrumb trail (auto-populated nav, not authorable article content)
+      'citi-breadcrumb',
+      'ckc-breadcrumb',
+      '.citi-breadcrumb',
+      '.ckc-breadcrumb',
+      'nav[aria-label="breadcrumb" i]',
+      // Article-page UI chrome: "Back to Top" control and a11y helper text
+      '.back-to-top',
+      '#a11y-message--new-window',
+      'p.hidden',
       // Sign-in form (auto-populated in EDS, not authored on the page)
       'app-hero-signon-wrapper',
       'cds-signon2',
