@@ -114,6 +114,37 @@ function decorateButtons(main) {
 }
 
 /**
+ * Reads `section-metadata` blocks, applies their values to the parent section
+ * (e.g. a `style` of "accent" adds the `accent` class), and removes the block.
+ * This project's aem.js `decorateSections` does not handle section metadata, so
+ * we process it here.
+ * @param {Element} main The main element
+ */
+function decorateSectionMetadata(main) {
+  main.querySelectorAll(':scope > div.section').forEach((section) => {
+    const sectionMeta = section.querySelector(':scope > div .section-metadata, :scope > div.section-metadata');
+    if (!sectionMeta) return;
+    [...sectionMeta.children].forEach((row) => {
+      if (row.children.length < 2) return;
+      const key = row.children[0].textContent.trim().toLowerCase();
+      const value = row.children[1].textContent.trim();
+      if (key === 'style') {
+        value.split(',').forEach((style) => {
+          const cls = style.trim().toLowerCase().replace(/[^0-9a-z]+/g, '-').replace(/^-|-$/g, '');
+          if (cls) section.classList.add(cls);
+        });
+      } else {
+        section.dataset[key] = value;
+      }
+    });
+    // Remove the metadata block (and its wrapper if now empty).
+    const wrapper = sectionMeta.parentNode;
+    sectionMeta.remove();
+    if (wrapper && wrapper !== section && wrapper.children.length === 0) wrapper.remove();
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -122,6 +153,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionMetadata(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
